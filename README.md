@@ -2,6 +2,8 @@
 
 An unofficial, source-only installer for macOS. You supply Ahwoo’s original Linux x64 archive. The installer builds a local Mac launcher and connects Torpedia’s **Play** button to a private Wine installation.
 
+> **This setup is completely untested with other Ahwoo games.** Torpedia is the only game configured to launch through Wine.
+
 During setup, the installer converts the downloaded desktop client’s own icon into a Mac icon locally. No Ahwoo artwork is stored in this repository. You get the desktop client from Ahwoo and download the game through your own account. No Windows computer or CrossOver installation is required.
 
 ## Choose your installation
@@ -42,14 +44,6 @@ On macOS 27 or newer, allow about 10 GB of free space during setup. Double-click
 ```
 
 To start with FEX instead, replace `--arm64` with `--fex`. Setup verifies the [MetalSharp Wine 17.0](https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v17.0) signature, checks the ARM64 executables and verifies that the selected translator loads the Windows x64 .NET runtime from `C:\Program Files\dotnet\x64`.
-
-### Open the Codex with Command-click
-
-Hold **⌘** and left-click an item in Torpedia to open its Codex entry. Keep the default **Alt + left-click** binding in the game. New ARM64 installs enable the fix for both translators. The Rosetta installer is unchanged.
-
-MetalSharp 17 normally uses Command-click to toggle cursor capture. The ARM64 installer builds a separate Mac driver from [the matching Wine source](https://github.com/metalsharp/MetalSharp-Wine/tree/dd674e68b19fa02d8c8fdc4d0da47112602b225c) and disables that shortcut for Torpedia. The signed MetalSharp app stays intact.
-
-To check an installation, run `~/Applications/Ahwoo/Ahwoo-Mac/Verify Ahwoo.command` while the game is open. Look for **Mac driver loaded: Ahwoo**. Older installations without the driver need the updated ARM64 installer. [Back up your saves](#saves-and-troubleshooting) before reinstalling.
 
 ## Switch between CrossArchitecture and FEX
 
@@ -104,7 +98,7 @@ In Finder, press **Command-Shift-G** and enter `~/Applications/Ahwoo` for ARM64 
 
 - Setup refuses to overwrite an existing installation. Quit the game and launcher, back up the saves, then move the old folder aside before reinstalling.
 - If Ahwoo cannot remember your login, continue for the session. There is no need to reset Keychain.
-- Background updates of the desktop client are unavailable. Future Ahwoo releases may need changes to the installer. Other titles have no Wine integration here.
+- Background updates of the desktop client are unavailable. Future Ahwoo releases may need changes to the installer.
 
 ## Tests
 
