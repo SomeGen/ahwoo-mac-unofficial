@@ -1,0 +1,30 @@
+# Source-only checkout. Explicitly allow project files, including in subdirectories.
+*
+!/.gitignore
+!/README.md
+!/Install Ahwoo.command
+!/Install Ahwoo ARM64.command
+!/dependencies.txt
+!/src/
+!/src/Adapt.cs
+!/src/Check.cs
+!/src/Choose Translator.command
+!/src/Fetch.cs
+!/src/GameBridge.cs
+!/src/Host.m
+!/src/Info.plist
+!/src/Play Torpedia.command
+!/src/Stage.cs
+!/src/Verify Ahwoo.command
+!/src/build.zsh
+!/src/mac-driver.zsh
+!/src/wine.zsh
+!/tests/
+!/tests/smoke.zsh
+!/launchers.txt
+!/.github/
+!/.github/workflows/
+!/.github/workflows/ahwoo-launcher.yml
+!/tools/
+!/tools/launcher.py
+!/tests/test_launcher.py
