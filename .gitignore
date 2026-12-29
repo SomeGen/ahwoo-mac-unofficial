@@ -14,6 +14,8 @@
 !/src/Host.m
 !/src/Info.plist
 !/src/Play Torpedia.command
+!/src/Play KSA.command
+!/src/PrepareKsa.cs
 !/src/Stage.cs
 !/src/Verify Ahwoo.command
 !/src/build.zsh

@@ -10,9 +10,11 @@ public static class GameBridge
     public static ProcessStartInfo Configure(ProcessStartInfo start)
     {
         var root = Path.GetFullPath("..", AppContext.BaseDirectory);
-        var game = Path.Combine(GamesDirectory(), "Torpedia/Torpedia.exe");
-        if (start.FileName == game)
+        var games = GamesDirectory();
+        if (start.FileName == Path.Combine(games, "Torpedia/Torpedia.exe"))
             start.FileName = Path.GetFullPath("../Ahwoo-Mac/Play Torpedia.command", root);
+        else if (start.FileName == Path.Combine(games, "Kitten Space Agency/KSA.exe"))
+            start.FileName = Path.GetFullPath("../Ahwoo-Mac/Play KSA.command", root);
         return start;
     }
 }

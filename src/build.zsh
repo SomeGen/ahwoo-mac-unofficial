@@ -41,6 +41,7 @@ client="$HOME/Library/Application Support/Ahwoo/Client/Ahwoo Client"
 cp "$client/Assets/ahwoo.png" "$root/client/Assets/"
 mv "$root/client/"{Avalonia.Native,AhwooDesktopClient}.dll managed/ahwoo_client/
 "${compiler[@]}" -out:"$root/client/GameBridge.dll" -target:library "$src/GameBridge.cs"
+"${compiler[@]}" -out:"$root/client/PrepareKsa.dll" "$src/PrepareKsa.cs"
 "${compiler[@]}" -out:tools/Adapt.dll -r:tools/Mono.Cecil.dll "$src/Adapt.cs"
 "${run_tool[@]}" tools/Adapt.dll "$root/client"
 "${compiler[@]}" -out:"$root/client/Check.dll" -r:"$root/client/AhwooDesktopClient.dll" \
@@ -49,9 +50,9 @@ unzip -p avalonia.zip runtimes/osx/native/libAvaloniaNative.dylib >"$root/client
 unzip -p harfbuzz.zip runtimes/osx/native/libHarfBuzzSharp.dylib >"$root/client/libHarfBuzzSharp.dylib"
 unzip -p skia.zip runtimes/osx/native/libSkiaSharp.dylib >"$root/client/libSkiaSharp.dylib"
 
-cp "$src/Play Torpedia.command" "$src/wine.zsh" install/Ahwoo-Mac/
+cp "$src/Play Torpedia.command" "$src/Play KSA.command" "$src/wine.zsh" install/Ahwoo-Mac/
 print -r -- "${2:-rosetta}" > "$root/wine/engine"
-chmod 700 'install/Ahwoo-Mac/Play Torpedia.command'
+chmod 700 'install/Ahwoo-Mac/Play Torpedia.command' 'install/Ahwoo-Mac/Play KSA.command'
 cp "$src/Info.plist" "$bundle/"
 if [[ "${2:-rosetta}" != rosetta ]]; then
     cp "$src/Choose Translator.command" "$src/Verify Ahwoo.command" install/Ahwoo-Mac/

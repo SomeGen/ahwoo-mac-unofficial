@@ -1,8 +1,8 @@
 # Ahwoo on Apple silicon
 
-An unofficial, source-only installer for macOS. You supply Ahwoo’s original Linux x64 archive. The installer builds a local Mac launcher and connects Torpedia’s **Play** button to a private Wine installation.
+An unofficial, source-only installer for macOS. You supply Ahwoo’s original Linux x64 archive. The installer builds a local Mac launcher. Torpedia runs through Wine. Kitten Space Agency (KSA) runs as a native Apple silicon app.
 
-> **This setup is completely untested with other Ahwoo games.** Torpedia is the only game configured to launch through Wine.
+> **Other Ahwoo games are untested.**
 
 During setup, the installer converts the downloaded desktop client’s own icon into a Mac icon locally. No Ahwoo artwork is stored in this repository. You get the desktop client from Ahwoo and download the game through your own account. No Windows computer or CrossOver installation is required.
 
@@ -17,13 +17,13 @@ During setup, the installer converts the downloaded desktop client’s own icon 
 
 ## Install
 
-You need an Apple silicon Mac, an internet connection and an Ahwoo account with access to Torpedia.
+You need an Apple silicon Mac, an internet connection and an Ahwoo account with access to the game you want to play.
 
 1. Download [Ahwoo’s Linux x64 launcher](https://install.ahwoo.com/linux-x64/tar/Ahwoo.tar.gz). Keep **Ahwoo.tar.gz** compressed. If Safari expands it, use the Terminal download below.
 2. [Download the main branch](https://github.com/SomeGen/ahwoo-mac-unofficial/archive/refs/heads/main.zip) and extract the ZIP. Keep the folder together.
 3. Install Apple’s Command Line Tools if needed. Run `xcode-select --install` in Terminal and wait for installation to finish.
 4. Follow one of the two setup options below. Leave Terminal open until setup completes.
-5. When Ahwoo opens, sign in through the browser. Select **Torpedia**, keep **Windows_x64** selected and click **Install**. Click **Play** when ready.
+5. When Ahwoo opens, sign in through the browser. Select **Torpedia** or **Kitten Space Agency** and click **Install**. Both use the default Windows x64 download. Click **Play** when ready.
 
 Keep each app in its installation folder because Wine records absolute paths. You can drag the app to the Dock.
 
@@ -45,6 +45,17 @@ On macOS 27 or newer, allow about 10 GB of free space during setup. Double-click
 
 To start with FEX instead, replace `--arm64` with `--fex`. Setup verifies the [MetalSharp Wine 17.0](https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v17.0) signature, checks the ARM64 executables and verifies that the selected translator loads the Windows x64 .NET runtime from `C:\Program Files\dotnet\x64`.
 
+## Kitten Space Agency (experimental)
+
+In Ahwoo, install **Kitten Space Agency** and click **Play**. Leave the download target at **Windows_x64**. You do not need a second Linux game download. Both installer options still set up Wine for Torpedia. The translator setting only affects Torpedia.
+
+The first launch downloads [renancamm’s KSA Mac port v6121.1](https://github.com/renancamm/ksa-macos-port/releases/tag/v6121.1) and checks the ZIP’s SHA-256. The upstream port normally takes the Linux release. This integration copies the Windows build’s managed .NET assemblies and content into a staging directory, then uses the port to build a separate app with its ARM64 runtime and Metal driver. Ahwoo keeps the original files for verification and updates. Later launches reuse the Mac app.
+
+- **Compatibility** — The port requires Apple silicon and macOS 26 or later. Tested on an M4 Mac mini with macOS 27.0.1 and KSA **2026.12.16.6121**. The game reached a playable 3D scene. Online features are unverified.
+- **Game updates** — This integration checks the KSA version before each launch. A different version needs a compatible port and an updated launcher script. The scheduled Ahwoo archive check only tracks the Ahwoo client.
+- **Saves** — Open `~/Documents/My Games/Kitten Space Agency/saves/`. This folder is shared by KSA launches from either installation. The **Saves** shortcut in Ahwoo’s folder is for Torpedia.
+- **Logs** — Check `.ahwoo-mac/tmp/ksa.log` in your installation folder for setup errors and `~/Documents/My Games/Kitten Space Agency/logs/console.log` for the game log.
+
 ## Switch between CrossArchitecture and FEX
 
 Existing ARM64 installations keep their current selection. If yours uses FEX, you can switch to CrossArchitecture without reinstalling.
@@ -60,7 +71,7 @@ To verify the active translator, double-click **Verify Ahwoo.command** in the sa
 
 Rosetta uses a separate Intel Wine installation. Quit Torpedia and Ahwoo, then open `~/Applications/Ahwoo (Rosetta)/Ahwoo.app`. If that app is missing, follow [Intel Wine with Rosetta](#intel-wine-with-rosetta) first. To return to ARM64, quit both apps and open `~/Applications/Ahwoo/Ahwoo.app`. The translator picker is available only in the ARM64 installation.
 
-**Saves do not sync between installations.** Quit the game before copying a world. Copy its entire folder, including autosaves and checkpoints, between `~/Applications/Ahwoo/Saves/` and `~/Applications/Ahwoo (Rosetta)/Saves/`. Back up any same-named destination world before replacing it. If you installed an earlier version under `~/Applications/Torpedia/`, check its **Saves** folder as well.
+**Torpedia saves do not sync between installations.** Quit the game before copying a world. Copy its entire folder, including autosaves and checkpoints, between `~/Applications/Ahwoo/Saves/` and `~/Applications/Ahwoo (Rosetta)/Saves/`. Back up any same-named destination world before replacing it. If you installed an earlier version under `~/Applications/Torpedia/`, check its **Saves** folder as well.
 
 ### Observed performance
 
@@ -94,7 +105,7 @@ This automates archive acceptance for new installations. The archive and manifes
 
 ## Saves and troubleshooting
 
-In Finder, press **Command-Shift-G** and enter `~/Applications/Ahwoo` for ARM64 Wine or `~/Applications/Ahwoo (Rosetta)` for Intel Wine. **Saves** opens the local saved worlds. Back them up before reinstalling. The game launch log is in `.ahwoo-mac/tmp/torpedia.log` under the same folder.
+In Finder, press **Command-Shift-G** and enter `~/Applications/Ahwoo` for ARM64 Wine or `~/Applications/Ahwoo (Rosetta)` for Intel Wine. **Saves** opens Torpedia’s local saved worlds. Back them up before reinstalling. The game launch log is in `.ahwoo-mac/tmp/torpedia.log` under the same folder.
 
 - Setup refuses to overwrite an existing installation. Quit the game and launcher, back up the saves, then move the old folder aside before reinstalling.
 - If Ahwoo cannot remember your login, continue for the session. There is no need to reset Keychain.

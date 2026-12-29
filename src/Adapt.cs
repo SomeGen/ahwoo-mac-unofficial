@@ -38,4 +38,4 @@ pathsInit.Body.GetILProcessor().InsertBefore(games,Instruction.Create(OpCodes.Po
 games.OpCode = OpCodes.Call;
 games.Operand = desktop.ImportReference(getDir);
 desktop.Write(Path.Combine(output,"AhwooDesktopClient.dll"));
-Console.WriteLine("Connected Torpedia to the local Wine launcher.");
+Console.WriteLine("Connected Torpedia to Wine and Windows KSA to its Mac launcher.");

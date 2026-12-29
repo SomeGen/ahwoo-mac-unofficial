@@ -93,7 +93,7 @@ done < "$project/dependencies.txt"
 print '2/4   Building the Mac launcher and adapting a local copy of the desktop client…'
 /bin/zsh -f "$project/src/build.zsh" "$work" "$engine"
 
-print '3/4   Checking the launcher and the Torpedia Play button…'
+print '3/4   Checking the launcher and game Play buttons…'
 root="$work/install/.ahwoo-mac"
 app="$work/install/Ahwoo.app"
 codesign --verify --strict "$app"
@@ -155,7 +155,7 @@ ln -s '.ahwoo-mac/wine-home/Documents/My Games/Torpedia/Saves' "$dest/Saves"
 incomplete=0
 print -r -- "Ready. Your launcher is $dest/Ahwoo.app"
 if [[ $mode == install ]]; then
-    print 'In Ahwoo, sign in, select Torpedia, click Install and then Play.'
+    print 'In Ahwoo, sign in, select Torpedia or Kitten Space Agency, click Install and then Play.'
     cd "$dest"
     open "$dest/Ahwoo.app"
 fi
