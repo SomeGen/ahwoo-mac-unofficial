@@ -1,6 +1,6 @@
 # Ahwoo on Apple silicon
 
-An unofficial, source-only installer for macOS. You supply Ahwoo’s original Linux x64 archive. The installer builds a local Mac launcher. Torpedia runs through Wine. Kitten Space Agency (KSA) runs as a native Apple silicon app.
+An unofficial, source-only installer for macOS. You supply Ahwoo’s original Linux x64 archive. The installer builds a local Mac launcher. Torpedia runs through Wine. Kitten Space Agency (KSA) runs natively on Apple silicon thanks to [renancamm’s Kitten Space Agency Mac Port](https://github.com/renancamm/ksa-macos-port).
 
 > **Other Ahwoo games are untested.**
 
@@ -49,12 +49,20 @@ To start with FEX instead, replace `--arm64` with `--fex`. Setup verifies the [M
 
 In Ahwoo, install **Kitten Space Agency** and click **Play**. Leave the download target at **Windows_x64**. You do not need a second Linux game download. Both installer options still set up Wine for Torpedia. The translator setting only affects Torpedia.
 
-The first launch downloads [renancamm’s KSA Mac port v6121.1](https://github.com/renancamm/ksa-macos-port/releases/tag/v6121.1) and checks the ZIP’s SHA-256. The upstream port normally takes the Linux release. This integration copies the Windows build’s managed .NET assemblies and content into a staging directory, then uses the port to build a separate app with its ARM64 runtime and Metal driver. Ahwoo keeps the original files for verification and updates. Later launches reuse the Mac app.
+On first launch, [Play KSA](src/Play%20KSA.command) downloads [Mac Port v6121.1](https://github.com/renancamm/ksa-macos-port/releases/tag/v6121.1) and verifies the ZIP’s SHA-256. The port’s standalone instructions use the Linux release. This launcher [prepares the .NET assemblies](src/PrepareKsa.cs) and copies the game content from Ahwoo’s Windows download. The port builds a separate Mac app from those files. Ahwoo keeps the original files for verification and updates. Later launches reuse the Mac app.
 
 - **Compatibility** — The port requires Apple silicon and macOS 26 or later. Tested on an M4 Mac mini with macOS 27.0.1 and KSA **2026.12.16.6121**. The game reached a playable 3D scene. Online features are unverified.
 - **Game updates** — This integration checks the KSA version before each launch. A different version needs a compatible port and an updated launcher script. The scheduled Ahwoo archive check only tracks the Ahwoo client.
 - **Saves** — Open `~/Documents/My Games/Kitten Space Agency/saves/`. This folder is shared by KSA launches from either installation. The **Saves** shortcut in Ahwoo’s folder is for Torpedia.
 - **Logs** — Check `.ahwoo-mac/tmp/ksa.log` in your installation folder for setup errors and `~/Documents/My Games/Kitten Space Agency/logs/console.log` for the game log.
+
+### Mac port credits
+
+Thanks to **[renancamm](https://github.com/renancamm) and the [KSA macOS Port Contributors](https://github.com/renancamm/ksa-macos-port)** for the native launcher, KSA Metal graphics driver and in-game **Mac Port** settings, including MetalFX upscaling and graphics presets. This repository connects their work to Ahwoo’s **Play** button.
+
+The [port’s credits](https://github.com/renancamm/ksa-macos-port/blob/v6121.1/README.md#credits-and-license) recognise Agent P ([Luc8020](https://github.com/Luc8020)) for discovering how to run the game’s .NET code on Apple silicon and Denis ([denisk-dev](https://github.com/denisk-dev)) for leading the early Mac effort and testing. RocketWerkz develops [Kitten Space Agency](https://ahwoo.com/app/100000/kitten-space-agency/) and publishes the macOS libraries for its BRUTAL framework.
+
+The port’s own code is available under the [MIT licence](https://github.com/renancamm/ksa-macos-port/blob/v6121.1/LICENSE). See its [third-party notices](https://github.com/renancamm/ksa-macos-port/blob/v6121.1/THIRD_PARTY_NOTICES.md) for the separate licences covering FMOD and other bundled components.
 
 ## Switch between CrossArchitecture and FEX
 
@@ -130,4 +138,4 @@ For a **full installation** without opening the GUI, use `--check` in place of `
 
 Keep original archives, extracted assemblies, game files, third-party source, generated apps, logs, credentials and saves out of commits and issue attachments. The Git ignore rules allow only the listed project files. Add new source paths explicitly when needed.
 
-This independent project is unaffiliated with Ahwoo and Torpedia. Obtain the launcher and game directly from their providers and follow their terms.
+This independent project is unaffiliated with Ahwoo, Torpedia, RocketWerkz or the KSA Mac Port team. Obtain the launcher and games directly from their providers and follow their terms.
